@@ -1,0 +1,47 @@
+# Data and large artifacts (paths in config)
+data/connectome/*.npz
+data/connectome/*.npy
+data/connectome/raw/*.feather
+data/connectome/raw/*.csv
+data/experts/
+data/metadata/*.json
+!data/**/.gitkeep
+
+# Experiments and checkpoints
+experiments/*/
+!experiments/.gitkeep
+*.ckpt
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual env and IDE
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Pytest and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

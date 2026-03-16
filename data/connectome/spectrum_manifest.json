@@ -1,0 +1,15 @@
+{
+  "r": 499,
+  "n": 500,
+  "lambda_min": -0.5576358935075996,
+  "lambda_max": 6.247487912061079,
+  "convention": "FlyGM-style neurotransmitter polarity",
+  "sign_map": {
+    "acetylcholine": 1,
+    "gaba": -1,
+    "glutamate": 1,
+    "other": 1
+  },
+  "note": "excitatory +1, inhibitory -1; W_conn[i,j] = W[i,j] * sign(nt)",
+  "nnz": 1990
+}

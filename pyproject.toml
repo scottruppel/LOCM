@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locm"
+version = "0.1.0"
+description = "Liquid Oscillatory Connectome Model for Emergent Multimodal Locomotion"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "jax>=0.4.20",
+    "jaxlib>=0.4.20",
+    "equinox>=0.11.0",
+    "networkx>=3.2",
+    "scipy>=1.11",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "plotly>=5.18",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+rl = [
+    "brax>=0.9.0",
+]
+sim = [
+    "mujoco>=3.0",
+    "dm-control>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

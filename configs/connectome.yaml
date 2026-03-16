@@ -1,0 +1,12 @@
+# Connectome pipeline config (Phase 0)
+# Paths are relative to project root or absolute.
+
+raw_data_path: "data/connectome/raw"  # FlyWire export or preprocessed adjacency
+output_dir: "data/connectome"
+metadata_dir: "data/metadata"
+
+# Spectral decomposition
+r: 512  # number of top eigenmodes; ablate 256, 512, 1024
+
+# Signed weight convention (FlyGM-style): document in metadata
+# neurotransmitter_polarity: excitatory -> +1, inhibitory -> -1

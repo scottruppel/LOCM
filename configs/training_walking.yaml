@@ -1,0 +1,10 @@
+# Walking task training (Phase 3)
+env_mode: "walk"
+expert_data_path: "data/experts/walking"
+reward_weights:
+  task: 1.0
+  smooth: 0.1
+  energy: 0.01
+  alive: 0.5
+bc_epochs: 100
+ppo_steps: 500000

@@ -1,0 +1,75 @@
+{
+  "experiments": [
+    {
+      "run_id": "sprint1_baselines",
+      "path": "C:\\AI Projects\\LOCM\\experiments\\sprint1_baselines",
+      "config": {
+        "policy": "mlp",
+        "mode": "walk",
+        "steps": 50,
+        "seed": 0
+      },
+      "metrics": {
+        "policy": "mlp",
+        "mode": "walk",
+        "steps": 50,
+        "seed": 0,
+        "total_reward": -4.862837278749794,
+        "elapsed_sec": 0.7247295999986818
+      }
+    },
+    {
+      "run_id": "sprint3_walking",
+      "path": "C:\\AI Projects\\LOCM\\experiments\\sprint3_walking",
+      "config": {
+        "bc_epochs": 20,
+        "seed": 0
+      },
+      "metrics": {
+        "bc_epochs": 20,
+        "final_loss": 0.7080492973327637,
+        "seed": 0
+      }
+    },
+    {
+      "run_id": "sprint4_flight",
+      "path": "C:\\AI Projects\\LOCM\\experiments\\sprint4_flight",
+      "config": {
+        "bc_epochs": 20,
+        "seed": 0
+      },
+      "metrics": {
+        "bc_epochs": 20,
+        "final_loss": 0.14170211553573608,
+        "seed": 0
+      }
+    },
+    {
+      "run_id": "sprint5_transition",
+      "path": "C:\\AI Projects\\LOCM\\experiments\\sprint5_transition",
+      "config": {
+        "mixed_episodes": 5,
+        "transition_episodes": 3,
+        "seed": 0
+      },
+      "metrics": {
+        "mixed_episodes": 5,
+        "transition_episodes": 3,
+        "transition_successes": 680,
+        "total_transitions": 680,
+        "success_rate": 1.0,
+        "seed": 0
+      }
+    },
+    {
+      "run_id": "sprint6_analysis",
+      "path": "C:\\AI Projects\\LOCM\\experiments\\sprint6_analysis",
+      "config": {
+        "bc_epochs": 15,
+        "seed": 0
+      },
+      "metrics": null
+    }
+  ],
+  "n": 5
+}
