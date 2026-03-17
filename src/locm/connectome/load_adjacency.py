@@ -24,6 +24,7 @@ def load_adjacency(
     - .npz with keys 'row', 'col', 'data' (COO) or 'adj' (matrix) and optional 'neuron_ids'
     - .npy for dense matrix (avoid for large connectomes)
     - .csv/.tsv: pre_synaptic, post_synaptic, weight [, neurotransmitter]
+    - .feather: FlyWire proofread_edges with NT probabilities (already signed)
 
     Returns:
         W: scipy sparse matrix (CSR), shape (N, N)
@@ -39,6 +40,9 @@ def load_adjacency(
         W, neuron_ids = _load_npy(path, dtype)
     elif path.suffix in (".csv", ".tsv"):
         W, neuron_ids = _load_csv(path, n_neurons, dtype)
+    elif path.suffix == ".feather":
+        # Feather loader returns an already-signed adjacency W_conn
+        W, neuron_ids = _load_feather(path, dtype)
     else:
         raise ValueError(f"Unsupported connectome format: {path.suffix}")
 
@@ -55,6 +59,53 @@ def load_adjacency(
         checksum,
     )
     return W, neuron_ids
+
+
+def _load_feather(path: Path, dtype: type) -> Tuple[sparse.spmatrix, np.ndarray]:
+    """Load FlyWire proofread_connections_783.feather → signed sparse adjacency."""
+    import pyarrow.feather as feather
+
+    logger.info("Loading feather: %s (this may take a minute)...", path)
+    df = feather.read_table(path).to_pandas()
+
+    # Aggregate across neuropils: sum syn_count, mean NT probabilities per pair
+    edges = df.groupby(["pre_pt_root_id", "post_pt_root_id"]).agg(
+        {
+            "syn_count": "sum",
+            "gaba_avg": "mean",
+            "ach_avg": "mean",
+            "glut_avg": "mean",
+        }
+    ).reset_index()
+
+    # Signed weights: excitatory (ACh + Glut) vs inhibitory (GABA)
+    exc = edges["ach_avg"].values + edges["glut_avg"].values
+    inh = edges["gaba_avg"].values
+    sign = np.where(exc >= inh, 1.0, -1.0)
+    weights = sign * edges["syn_count"].values.astype(dtype)
+
+    # Build index mapping
+    all_ids = np.union1d(
+        edges["pre_pt_root_id"].unique(),
+        edges["post_pt_root_id"].unique(),
+    )
+    all_ids.sort()
+    id_to_idx = {int(rid): i for i, rid in enumerate(all_ids)}
+    N = len(all_ids)
+
+    # Column = presynaptic, row = postsynaptic (in-degree Laplacian convention)
+    row = np.array([id_to_idx[int(x)] for x in edges["post_pt_root_id"].values])
+    col = np.array([id_to_idx[int(x)] for x in edges["pre_pt_root_id"].values])
+
+    W = sparse.coo_matrix((weights, (row, col)), shape=(N, N)).tocsr()
+    logger.info(
+        "Feather loaded: %d neurons, %d edges, %d excitatory, %d inhibitory",
+        N,
+        len(edges),
+        int((sign > 0).sum()),
+        int((sign < 0).sum()),
+    )
+    return W, all_ids
 
 
 def _checksum(W: sparse.spmatrix) -> str:

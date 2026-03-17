@@ -1,8 +1,10 @@
 {
-  "r": 499,
-  "n": 500,
-  "lambda_min": -0.5576358935075996,
-  "lambda_max": 6.247487912061079,
+  "r": 512,
+  "n": 138639,
+  "lambda_min_real": -71402.90487899819,
+  "lambda_max_real": -2550.8587267086064,
+  "lambda_max_abs_imag": 0.0,
+  "U_max_abs_imag": 0.0,
   "convention": "FlyGM-style neurotransmitter polarity",
   "sign_map": {
     "acetylcholine": 1,
@@ -11,5 +13,5 @@
     "other": 1
   },
   "note": "excitatory +1, inhibitory -1; W_conn[i,j] = W[i,j] * sign(nt)",
-  "nnz": 1990
+  "nnz": 15091983
 }
